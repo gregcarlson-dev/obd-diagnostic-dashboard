@@ -492,6 +492,8 @@ Read-only tool — it never writes, reprograms, or tunes the ECU.</div>
     <div class="rowbtns">
       <button class="btn primary" id="btnCopy">📋 Copy Diagnostic Report</button>
       <button class="btn" id="btnDownload2">⬇ Download .txt</button>
+      <button class="btn" id="btnPrint">🖨 Print / Save PDF</button>
+      <button class="btn" id="btnShare" hidden>↗ Share</button>
       <span id="copyMsg" style="align-self:center;color:var(--green);font-weight:700;font-size:13.5px"></span>
     </div>
     <p class="small-note">The report automatically includes everything from the “Your Details — for the Mechanic” section below — your name, vehicle, symptoms, and the vehicle health status — plus the rough repair estimates and a <strong style="color:var(--text)">Quote Request</strong> block (right after the health summary) with blank lines for a shop to fill in parts-only, parts + labor, and earliest opening / turnaround. Forward the copied or downloaded report to any shop to get that quote back.</p>
@@ -1247,6 +1249,16 @@ $('btnCopy').addEventListener('click',copyReport);
 $('btnCopyTop').addEventListener('click',copyReport);
 $('btnDownload').addEventListener('click',downloadReport);
 $('btnDownload2').addEventListener('click',downloadReport);
+function printReport(){
+  renderReport();
+  var esc=function(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});};
+  var f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+  var d=f.contentWindow.document;
+  d.open(); d.write('<!doctype html><title>OBD-II Diagnostic Report</title><style>body{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:28px;color:#111}h1{font:700 18px system-ui,sans-serif;margin:0 0 4px}p{font:12px system-ui,sans-serif;color:#555;margin:0 0 16px}pre{white-space:pre-wrap;word-break:break-word}</style><h1>OBD-II Diagnostic Report</h1><p>Printed '+new Date().toLocaleString()+' · read-only scan · estimates are ballpark ranges, not quotes</p><pre>'+esc($('report').value)+'</pre>'); d.close();
+  setTimeout(function(){ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){} setTimeout(function(){ f.remove(); },1500); },250);
+}
+$('btnPrint').addEventListener('click',printReport);
+if(navigator.share){ $('btnShare').hidden=false; $('btnShare').addEventListener('click',function(){ renderReport(); navigator.share({title:'OBD-II Diagnostic Report',text:$('report').value}).catch(function(){}); }); }
 
 /* ---------- Customer details, health status & mechanic locator ---------- */
 function custVal(id){ var el=$(id); return el?el.value.trim():''; }

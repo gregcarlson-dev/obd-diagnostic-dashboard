@@ -2,6 +2,12 @@
 
 All seven builds were made in December 2026 and published to GitHub on December 29, 2026. Each entry states its original build date; nothing here is backdated. Patch notes are written from the actual build records for each version.
 
+## Version 8.1
+*December 29, 2026*
+
+- **Print / Save as PDF:** the diagnostic report prints as a clean page with a title and date, ready to hand to a mechanic.
+- **Share:** on phones that support it, one tap sends the report to email, text or any app.
+
 ## Version 8 — December 29, 2026
 
 ### Fixed (found with a simulated ELM327 adapter)
