@@ -9,7 +9,8 @@ A browser-based car diagnostic tool. Plug a USB ELM327 adapter into your compute
 - **Live gauges** — professional sweep dials with color ramping (RPM redline included), in dark or light mode, with Brief / Standard / Expanded view presets
 - **Trouble codes in plain English** — reads diagnostic trouble codes (Mode 03) and freeze-frame data (Mode 02) and explains what each code means, with likely causes ranked
 - **Rough repair estimates** — ballpark cost ranges for common repairs (labelled as ballparks, not quotes)
-- **Parts links and a quote request** — each estimate links to parts searches and reviews, and the report includes a Quote Request block to send to local shops
+- **Plain-English parts guide** — for each code: what to buy, where it is, what to try first, DIY difficulty, typical part price, trusted brands, and links that land on real listings and how-to videos for your car
+- **Quote request** — the report includes a Quote Request block to send to local shops
 - **Mechanic-ready report** — your details, vehicle information, and health status written into a clean report you can copy, download, print to PDF, or share from your phone
 - **Simulation mode** — a clearly labelled demo mode so you can explore the whole tool with no car attached
 - **Pending and permanent codes** (modes 07 and 0A)
@@ -19,7 +20,7 @@ A browser-based car diagnostic tool. Plug a USB ELM327 adapter into your compute
 
 ## Status — read this first
 
-**Version 8.1.** Protocol handling is tested against a simulated ELM327 adapter. A first test on a real vehicle is still pending. Coverage is standardized OBD-II (engine and emissions); manufacturer-specific modules are a roadmap item.
+**Version 8.2.** Protocol handling is tested against a simulated ELM327 adapter. A first test on a real vehicle is still pending. Coverage is standardized OBD-II (engine and emissions); manufacturer-specific modules are a roadmap item.
 
 ## Files
 

@@ -2,6 +2,19 @@
 
 All seven builds were made in December 2026 and published to GitHub on December 29, 2026. Each entry states its original build date; nothing here is backdated. Patch notes are written from the actual build records for each version.
 
+## Version 8.2
+*December 29, 2026*
+
+**Parts guide rebuilt for people who aren't mechanics.** For each trouble code the dashboard now says:
+- **What to buy, in plain English:** the part's name, what it does, and where it sits on the engine.
+- **What to try first:** the cheap fix that often clears the code, like MAF cleaner, a gas cap or an oil change, with a how-to video.
+- **How hard it is:** DIY difficulty, typical time and tools, plus the typical price of the part alone.
+- **Trusted brands:** the brands mechanics usually recommend, which replaces a generic "best quality" web search.
+- **Links that land on real listings:** price comparison across stores, Amazon listings and a how-to video, all for your car and that exact part. The old RockAuto link opened an empty part-number form.
+- **Asks for your car once.** It fills in from the VIN lookup automatically.
+- **What to say at the parts counter**, so they can look up the exact fit.
+- For codes with no clear part, it says **"Don't buy parts yet"** and recommends a diagnosis first.
+
 ## Version 8.1
 *December 29, 2026*
 

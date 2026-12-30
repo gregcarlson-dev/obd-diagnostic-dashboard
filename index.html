@@ -156,6 +156,20 @@
   .est-range{font-size:19px;font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums;white-space:nowrap}
   .est-per{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
   .est-total{border:1px solid var(--cyan-d);background:rgba(34,211,238,.08);border-radius:10px;padding:12px;margin-top:10px;font-size:14px;line-height:1.55}
+  .pg{margin-top:10px;border-top:1px solid var(--line2);padding-top:10px}
+  .pg-h{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:6px}
+  .pg-first{font-size:13.5px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+  .pg-first a{color:var(--cyan);font-weight:700}
+  .pg-part{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .pg-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .pg-cost{font-weight:800;color:var(--cyan);font-size:13px;white-space:nowrap}
+  .pg-part p{margin:4px 0 6px;font-size:13.5px}
+  .pg-meta{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--muted)}
+  .pg-order,.pg-say{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+  .pg-none{font-size:13.5px}
+  .veh-ask{border:1px solid var(--cyan);border-radius:12px;padding:12px;margin-bottom:12px}
+  .veh-ask label{display:block;margin-bottom:8px;font-size:14px}
+  .veh-ask .row2{display:flex;gap:8px;flex-wrap:wrap}.veh-ask input{flex:1;min-width:180px}
   .est-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .est-links a{font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid var(--line2);background:var(--btn-bg);color:var(--text);padding:7px 10px;border-radius:999px;display:inline-flex;align-items:center;min-height:36px}
   .est-links a:hover{border-color:var(--cyan);background:var(--btn-hover)}
@@ -748,26 +762,70 @@ function partQueryFor(code){
   var term=partTermFor(code);
   return veh ? (veh+' '+term) : term;
 }
+function escH(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ---------- Parts guide: what to buy, in plain English, with links that land on real listings ---------- */
+var PARTS={
+ maf:{n:'Mass airflow (MAF) sensor',w:'Measures the air going into the engine. It clips into the big air tube right after the air-filter box.',d:'Easy · 15 min · screwdriver',c:'$60–$250',b:'Denso, Hitachi or Bosch (whichever your car came with)',q:'mass air flow sensor',first:{t:'Clean it first with MAF sensor cleaner (about $10). It fixes many of these codes.',q:'clean mass air flow sensor'}},
+ vac:{n:'Vacuum hoses and intake gasket',w:'Rubber hoses on top of the engine. Old ones crack and let in extra air; a hiss at idle is the clue.',d:'Easy to moderate',c:'$10–$60',b:'Gates or Dorman',q:'vacuum hose'},
+ o2up:{n:'Upstream oxygen (O2) sensor',w:'Screws into the exhaust pipe before the catalytic converter and reads the fuel mix.',d:'Moderate · 30–60 min · O2 sensor socket',c:'$40–$150',b:'Denso, NTK or Bosch',q:'upstream oxygen sensor'},
+ o2dn:{n:'Downstream oxygen (O2) sensor',w:'Sits after the catalytic converter. A lazy one can wrongly blame the converter, so it is the cheap thing to rule out first.',d:'Moderate · 30–60 min · O2 sensor socket',c:'$40–$150',b:'Denso, NTK or Bosch',q:'downstream oxygen sensor'},
+ inj:{n:'Fuel injector',w:'Sprays fuel into each cylinder. A leaking or stuck one makes the engine run rich.',d:'Moderate to hard · often a shop job',c:'$50–$150 each',b:'Denso or Bosch',q:'fuel injector',first:{t:'Try a bottle of fuel-injector cleaner (about $10) in a full tank first.',q:'fuel injector cleaner'}},
+ plugs:{n:'Spark plugs',w:'Light the fuel in each cylinder. Most cars need new ones every 60,000–100,000 miles.',d:'Easy to moderate · 30–90 min · spark plug socket',c:'$5–$15 each',b:'NGK or Denso, same type as the originals (usually iridium)',q:'spark plugs'},
+ coil:{n:'Ignition coil',w:'Sits on top of each spark plug and powers it. Swap it with the next cylinder: if the misfire moves, the coil is bad.',d:'Easy · 10 min · one bolt',c:'$30–$100 each',b:'Denso, Delphi, Bosch or NGK',q:'ignition coil'},
+ cat:{n:'Catalytic converter',w:'Cleans the exhaust. It is part of the exhaust pipe under the car.',d:'Shop job',c:'$250–$1,500+',b:'Walker, MagnaFlow or OEM. In California and some other states it must be CARB-approved for your car.',q:'catalytic converter'},
+ cap:{n:'Gas cap',w:'A worn seal is the most common cause of these codes. Tighten until it clicks 3 times.',d:'Easy · 1 min',c:'$15–$30',b:'Stant or the carmaker’s own cap',q:'gas cap'},
+ purge:{n:'EVAP purge valve',w:'A small valve on a hose near the engine that lets fuel vapor get burned instead of escaping.',d:'Easy to moderate · 15–30 min',c:'$25–$80',b:'Standard Motor Products, Dorman or OEM',q:'evap purge valve'},
+ vent:{n:'EVAP canister vent valve',w:'Near the gas tank and charcoal canister, under the back of the car.',d:'Moderate · 30–60 min',c:'$30–$100',b:'Standard Motor Products, Dorman or OEM',q:'evap canister vent valve'},
+ egr:{n:'EGR valve',w:'Lets a little exhaust back into the engine to cool combustion. Carbon clogs it over time.',d:'Moderate · 1–2 hours',c:'$80–$300',b:'Standard Motor Products, Dorman or OEM',q:'egr valve'},
+ thermo:{n:'Thermostat with gasket',w:'Controls engine temperature. Stuck open means slow warm-up and weak heat.',d:'Moderate · 1–2 hours · drain some coolant',c:'$15–$60',b:'Stant, Gates or OEM',q:'thermostat'},
+ iat:{n:'Intake air temperature sensor',w:'A small sensor in the air intake, often built into the MAF. Check its plug and wires first.',d:'Easy · 10 min',c:'$15–$60',b:'Standard Motor Products or Denso',q:'intake air temperature sensor'},
+ ect:{n:'Coolant temperature sensor',w:'Screws into the engine near the thermostat housing.',d:'Easy to moderate · 20–40 min',c:'$15–$60',b:'Standard Motor Products or Denso',q:'coolant temperature sensor'},
+ iac:{n:'Idle air control valve or throttle body',w:'On the intake where the air tube meets the engine.',d:'Easy to moderate',c:'$40–$300',b:'OEM or Standard Motor Products',q:'idle air control valve',first:{t:'Clean the throttle body first with throttle body cleaner (about $8).',q:'clean throttle body'}},
+ vtec:{n:'VTEC oil pressure switch',w:'A small switch on the engine’s VTEC valve. Low or dirty oil causes this code more often than the switch.',d:'Easy · 15 min',c:'$30–$80',b:'Genuine Honda',q:'vtec oil pressure switch',first:{t:'Check the oil level and get an oil change first.',q:'check engine oil level'}},
+ vcm:{n:'VCM oil pressure switch',w:'A small switch for Honda’s cylinder-shutoff system. Low or old oil is the usual cause.',d:'Easy to moderate',c:'$30–$90',b:'Genuine Honda',q:'vcm oil pressure switch',first:{t:'Check the oil level and get an oil change first.',q:'check engine oil level'}}
+};
+var CODE_PARTS={P0171:['maf','vac'],P0174:['maf','vac'],P0101:['maf'],P0172:['o2up','inj'],P0175:['o2up','inj'],P0300:['plugs','coil'],
+ P0420:['o2dn','cat'],P0430:['o2dn','cat'],P0442:['cap','purge'],P0455:['cap','purge'],P1457:['cap','vent'],P0401:['egr'],P0128:['thermo'],
+ P0113:['iat'],P0118:['ect'],P0131:['o2up'],P0134:['o2up'],P0505:['iac'],P2647:['vtec'],P3400:['vcm']};
+function aPart(n){ var w=n.charAt(0).toLowerCase()+n.slice(1); if(/^[A-Z]{2}/.test(n.split(' ')[0])) w=n; return (/^[aeiou]/i.test(w)?'an ':'a ')+w; }
+function partsFor(code){ if(CODE_PARTS[code]) return CODE_PARTS[code]; if(/^P030[1-9]$/.test(code)) return ['coil','plugs']; return []; }
+function vehicleText(){ try{ return ($('custVehicle').value||'').trim(); }catch(e){ return ''; } }
+function partLinks(part,veh){
+  var q=(veh?veh+' ':'')+part.q, e=encodeURIComponent;
+  return '<div class="est-links">'
+   +'<a href="https://www.google.com/search?tbm=shop&q='+e(q)+'" target="_blank" rel="noopener">🛒 Compare prices</a>'
+   +'<a href="'+shopUrl('https://www.amazon.com/s?k='+e(q))+'" target="_blank" rel="noopener sponsored">📦 Amazon listings</a>'
+   +'<a href="https://www.youtube.com/results?search_query='+e((veh?veh+' ':'')+'how to replace '+part.q)+'" target="_blank" rel="noopener">▶ How-to video</a>'
+   +'</div>';
+}
 function partLinksHtml(code){
-  var q=encodeURIComponent(partQueryFor(code));
-  var rockUrl=shopUrl('https://www.rockauto.com/en/partsearch/?search='+q);
-  var azUrl=shopUrl('https://www.autozone.com/searchresult?searchText='+q);
-  var revUrl='https://www.google.com/search?q='+encodeURIComponent(partQueryFor(code)+' reviews best quality');
-  return '<div class="est-links" aria-label="Shop and review links for '+code+'">'
-    +'<a data-shop-part href="'+rockUrl+'" target="_blank" rel="noopener sponsored">🛒 Shop this part · RockAuto</a>'
-    +'<a data-shop-part href="'+azUrl+'" target="_blank" rel="noopener sponsored">🛒 Shop this part · AutoZone</a>'
-    +'<a class="reviews" href="'+revUrl+'" target="_blank" rel="noopener">⭐ Read reviews</a>'
-    +'</div>';
+  var keys=partsFor(code), veh=vehicleText(), e=encodeURIComponent;
+  if(!keys.length) return '<div class="pg"><p class="pg-none"><b>Don’t buy parts yet.</b> This code needs a proper diagnosis first; the cause varies too much to guess. Ask the shop to confirm the fault before quoting a part.</p></div>';
+  var out='<div class="pg"><div class="pg-h">What to buy'+(veh?' for your '+escH(veh):'')+'</div>';
+  var firsts=keys.map(function(k){return PARTS[k].first}).filter(Boolean);
+  firsts.forEach(function(f){ out+='<div class="pg-first">💡 <b>Try first:</b> '+f.t+' <a href="https://www.youtube.com/results?search_query='+e((veh?veh+' ':'')+f.q)+'" target="_blank" rel="noopener">Watch how</a></div>'; });
+  keys.forEach(function(k,i){ var p=PARTS[k];
+    out+='<div class="pg-part"><div class="pg-top"><b>'+(keys.length>1?(i+1)+'. ':'')+p.n+'</b><span class="pg-cost">part '+p.c+'</span></div>'
+      +'<p>'+p.w+'</p><div class="pg-meta"><span>🔧 '+p.d+'</span><span>✅ Trusted brands: '+p.b+'</span></div>'
+      +partLinks(p,veh)+'</div>';
+  });
+  if(keys.length>1) out+='<p class="pg-order">Listed cheapest-to-rule-out first.</p>';
+  out+='<p class="pg-say">At the parts counter, say: “I need '+aPart(PARTS[keys[0]].n)+' for a '+(veh?escH(veh):'[year, make, model]')+'.” They look up the exact fit.</p></div>';
+  return out;
 }
 function renderEstimates(){
   var box=$('estimateList'); if(!box) return;
   if(!state.dtcs.length){ box.innerHTML='<div class="empty">No codes found in the last scan.<br>With no codes, there is nothing to quote — if the car has symptoms, the health status and freeze frame are what a mechanic will price from.</div>'; return; }
   var lo=0, hi=0;
-  var html=state.dtcs.map(function(code){ var e=estimateFor(code); lo+=e.low; hi+=e.high;
+  var vehAsk=vehicleText()?'':'<div class="veh-ask"><label for="vehQuick"><b>Which car is this?</b> Parts, prices and videos below will match it.</label><div class="row2"><input id="vehQuick" placeholder="e.g. 2015 Honda Civic"><button class="btn primary" type="button" id="vehQuickGo">Use this car</button></div></div>';
+  var html=vehAsk+state.dtcs.map(function(code){ var e=estimateFor(code); lo+=e.low; hi+=e.high;
     return '<div class="est-row"><div class="est-main"><h3>'+code+' — '+e.fix+'</h3><p>'+e.note+'</p>'+partLinksHtml(code)+'</div><div class="est-price"><div class="est-range">'+fmtMoney(e.low)+' – '+fmtMoney(e.high)+'</div><div class="est-per">parts + labor</div></div></div>';
   }).join('');
   if(state.dtcs.length>1) html+='<div class="est-total"><strong>All codes together: roughly '+fmtMoney(lo)+' – '+fmtMoney(hi)+'.</strong> Treat this as a ceiling, not a sum to expect — faults often share a cause and shared labor, so a confirmed diagnosis frequently comes in under the combined range.</div>';
   box.innerHTML=html;
+  var vq=$('vehQuick');
+  if(vq){ var go=function(){ var v=vq.value.trim(); if(!v) return; $('custVehicle').value=v; onCustomerInput(); };
+    $('vehQuickGo').addEventListener('click',go); vq.addEventListener('keydown',function(ev){ if(ev.key==='Enter') go(); }); }
 }
 
 /* ---------- State ---------- */
@@ -1474,6 +1532,7 @@ sc.querySelector('#vinGo').onclick=async function(){
  out.textContent='Checking NHTSA…';
  try{var r=(await(await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+v+'?format=json')).json()).Results[0];
   if(!r.Make||!r.Model||!r.ModelYear){out.textContent='NHTSA could not decode that VIN.';return}
+  try{ var cv=document.getElementById('custVehicle'); if(cv&&!cv.value.trim()){ var tc=function(x){return String(x).toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase()})}; cv.value=r.ModelYear+' '+tc(r.Make)+' '+r.Model+(r.DisplacementL?' '+(+r.DisplacementL).toFixed(1)+'L':''); onCustomerInput(); } }catch(e){}
   var j=await(await fetch('https://api.nhtsa.gov/recalls/recallsByVehicle?make='+encodeURIComponent(r.Make)+'&model='+encodeURIComponent(r.Model)+'&modelYear='+r.ModelYear)).json();
   var l=j.results||[];
   out.innerHTML='<h4 class="grp">'+esc(r.ModelYear+' '+r.Make+' '+r.Model+' '+(r.Trim||''))+'</h4><p>'+l.length+' recall campaign(s) for this year and model. Confirm with a dealer whether yours was already repaired.</p>'+l.map(function(x){return '<div class="rc"><strong>'+esc(x.Component)+'</strong><br>'+esc(x.Summary)+'</div>'}).join('');
