@@ -841,6 +841,7 @@ function renderEstimates(){
 var state={ mode:'idle', // idle | real | demo
   data:{rpm:null,speedKmh:null,coolantC:null,intakeC:null,throttle:null,load:null,stft:null,ltft:null,o2:null},
   dtcs:[], freeze:null, history:[], connectedAt:null };
+window.OBD={get state(){return state},dtcInfo:dtcInfo,get PARTS(){return PARTS},get CODE_PARTS(){return CODE_PARTS},get ESTIMATES(){return ESTIMATES},vehicleText:vehicleText};
 function totalTrim(){ if(state.data.stft==null||state.data.ltft==null) return null; return Math.round((state.data.stft+state.data.ltft)*10)/10; }
 
 /* ---------- ELM327 over Web Serial ---------- */
@@ -1561,5 +1562,6 @@ st.querySelector('#stArm').onclick=function(){
   show((n-t0)/1000);if(k*0.621371>=60)stop('0–60 mph in about '+((n-t0)/1000).toFixed(1)+' s (±1–2 s on slow adapters).');else if(n-t0>40000)stop('Timed out.')},100)};
 (function(){ var t='dark'; try{ if(localStorage.getItem('obd-theme')==='light') t='light'; }catch(e){} document.documentElement.setAttribute('data-theme',t); })();
 })();</script>
+<script src="ask.js"></script>
 </body>
 </html>

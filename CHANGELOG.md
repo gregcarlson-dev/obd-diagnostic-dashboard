@@ -2,6 +2,11 @@
 
 All seven builds were made in December 2026 and published to GitHub on December 29, 2026. Each entry states its original build date; nothing here is backdated. Patch notes are written from the actual build records for each version.
 
+## v9.0 — 2026-12-30
+
+- **Ask a mechanic:** ask about any code, noise or repair. Online, a free AI mechanic sees your car, codes and live readings (10 questions a day). Offline, answers come instantly from the built-in code library: what the code means, what to check first, part prices and typical shop cost.
+- **Works offline:** after the first visit the whole dashboard loads with no signal.
+
 ## Version 8.3
 *December 29, 2026*
 
