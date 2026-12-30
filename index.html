@@ -264,30 +264,44 @@
   .verdict{border:1px solid var(--cyan-d);background:rgba(34,211,238,.07);border-radius:12px;padding:14px 16px;margin-top:12px}
   .verdict p{margin:0;font-size:14.5px;line-height:1.65}
   .risk-yes{color:var(--red);font-weight:700}.risk-no{color:var(--green);font-weight:700}
+
+.tabbar2{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--nav-bg);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabx{flex:1;max-width:150px;border:0;background:none;color:var(--muted);font:600 12px system-ui,sans-serif;padding:6px;border-radius:14px;cursor:pointer}
+.tabx b{display:block;font-size:20px;line-height:1.3}.tabx.on{color:var(--text);background:rgba(34,211,238,.18)}
+body{padding-bottom:90px}.app-nav{position:static}.nav-actions{width:100%;justify-content:center}
+.pane{display:none}.pane.on{display:flex;flex-direction:column;gap:12px;margin-top:12px}.pane>*{margin:0!important}
+.intro-line{margin-bottom:8px}
+
+:root,[data-theme="dark"]{--bg:#0a0c10;--bg2:#0a0c10;--panel:#12151c;--panel2:#181c25;--line:#232936;--line2:#333b4d;--cyan:#4cc2ff;--cyan-d:#1f7fc4;--radius:18px;--gauge-face:#0e1117;--gauge-track:#222938;--chart-bg:#0e1117;--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px rgba(0,0,0,.35);--nav-bg:rgba(12,14,19,.94);--toolbar-bg:#12151c}
+body{background:var(--bg)!important;font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:880px}
+.card,.toolbar{border-radius:18px}.card h2{font-size:16px;letter-spacing:-.01em}
+.btn{border-radius:12px}.btn.primary{background:var(--cyan);color:#04121d;border-color:transparent}
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 12px}.brandbar b{font-size:19px;letter-spacing:-.02em}.brandbar b span{color:var(--cyan)}
+.app-nav{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;backdrop-filter:none!important}
+.nav-actions{width:auto;margin:0}.nav-actions .btn{font-size:0;padding:9px 11px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+#btnTheme::after{content:'◐';font-size:16px}#btnTour::after{content:'▶';font-size:13px}#btnGlossary::after{content:'?';font-size:16px}
+.intro-line,#welcomeBar,.tag.ai{display:none!important}
+.banner.sim{padding:7px;font-size:11px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35)}
+.tabx.on{color:var(--cyan);background:rgba(76,194,255,.12)}.tabx b{font-size:17px}
+h4.grp{margin:16px 0 8px}h4.grp small{font-weight:400;color:var(--muted);margin-left:6px}
+.num{font:800 56px/1 system-ui;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#vin{flex:1;min-width:200px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--field-bg);color:var(--text);text-transform:uppercase}
+.rc{border-top:1px solid var(--line);padding:10px 0;font-size:13px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <!-- Modern menu -->
-  <nav class="app-nav" aria-label="Dashboard menu">
-    <div class="nav-links">
-      <a class="nav-link active" href="#section-connect">Connect</a>
-      <a class="nav-link" href="#section-scan">Scan</a>
-      <a class="nav-link" href="#section-live">Live Data</a>
-      <a class="nav-link" href="#section-codes">Codes</a>
-      <a class="nav-link" href="#section-estimates">Estimates</a>
-      <a class="nav-link" href="#section-report">Report</a>
-      <a class="nav-link" href="#section-mechanic">Mechanic</a>
-      <a class="nav-link" href="#section-why">Why This Wins</a>
-      <a class="nav-link" href="#section-help">Setup &amp; Help</a>
-    </div>
+  <div class="brandbar"><b>OBD<span>-II</span> Dashboard</b><nav class="app-nav" aria-label="Dashboard menu">
+    
     <div class="nav-actions">
       <button class="btn small theme-btn" id="btnTheme" type="button" aria-pressed="false" title="Switch light / dark mode">☀ Light mode</button>
       <button class="btn small tour" id="btnTour" type="button">✦ Take the 60-second tour</button>
       <button class="btn small ghosty" id="btnGlossary" type="button">ⓘ What do these terms mean?</button>
     </div>
-  </nav>
+  </nav></div>
 
   <p class="intro-line"><strong>Check-engine light on? Start here.</strong> Plug in the adapter, run a scan, and this dashboard explains what your car is saying — in plain English, with what to check first. New to this? Take the short tour, and tap any <span class="info-btn" aria-hidden="true">i</span> for a simple explanation.</p>
 
@@ -331,7 +345,7 @@
   <!-- Quick actions -->
   <div class="grid g-top" id="section-scan">
     <div class="card" id="card-scan">
-      <h2>Quick Scan <button class="info-btn" type="button" data-info="scan" aria-label="What is a Quick Scan?">i</button> <span class="tag">Mode 03 · 02 · 04</span></h2>
+      <h2>Quick Scan <button class="info-btn" type="button" data-info="scan" aria-label="What is a Quick Scan?">i</button> <span class="tag">Mode 03 · 07 · 0A · 02</span></h2>
       <p>Full standardized check: trouble codes, the freeze-frame snapshot taken when a code set, and live fuel-trim health — the evidence that actually finds a fault.</p>
       <div class="rowbtns">
         <button class="btn primary" id="btnScan">Read Trouble Codes</button>
@@ -539,47 +553,6 @@ Read-only tool — it never writes, reprograms, or tunes the ECU.</div>
     <p class="small-note">Privacy: the details above stay on this device and only leave it inside a report you copy, download, and share yourself.</p>
   </div>
 
-  <!-- Competitive reality check — why move forward anyway -->
-  <div id="section-why" style="margin-top:12px">
-    <div class="card">
-      <h2>The $20/Year Question — Can This Compete? <span class="tag ai">★ Honest take</span></h2>
-      <p style="max-width:78ch">Yes — <strong style="color:var(--text)">OBD Auto Doctor and FORScan are good tools, and ~$20/year is a hard price to beat head-on.</strong> If this dashboard tried to win by having more features for less money, it would lose. That's not the play. The play is that those tools were built for people who already know what OBD-II is. Most drivers don't — and the ones who try them often bounce off. That gap is the market.</p>
-
-      <div class="compare-grid" role="table" aria-label="Comparison with OBD Auto Doctor and FORScan">
-        <div class="ch">Compare</div><div class="ch">FORScan</div><div class="ch">OBD Auto Doctor</div><div class="ch us">This dashboard</div>
-        <div>Best at</div><div>Deep Ford / Mazda diagnostics — modules, service functions, configuration most generic tools can't touch.</div><div>Clean, polished generic OBD-II across many car brands. A solid all-rounder.</div><div class="us-col">One job done simply: <strong>“Light's on — what does it mean, what do I check first, and what do I tell the mechanic?”</strong></div>
-        <div>Price reality</div><div>Free Windows version; extended licence roughly in that same ~$20/year ballpark. Very cheap for what it does — if you own a Ford.</div><div>Free tier + premium subscription around $20/year. Hard to undercut, and we don't try to.</div><div class="us-col">No subscription needed to understand your scan. One avoided $100–$180 shop diagnostic fee pays for the adapter many times over.</div>
-        <div>Can a consumer mess up the car with it?</div><div><span class="risk-yes">Yes — that's the point of it.</span> FORScan can write settings and run service procedures. Powerful in expert hands, genuinely risky in curious ones.</div><div>Mostly read-and-clear, so lower risk — but still presents raw data a beginner can misread into buying the wrong part.</div><div class="us-col"><span class="risk-no">No — read-only by design.</span> No writing, no reprogramming, no tuning, no settings to break. The worst outcome is a misunderstood reading, and the plain-English layer exists to prevent exactly that.</div>
-        <div>How accessible is it, really?</div><div>Windows-first, enthusiast UI, assumes you know what a module / PID / DTC is. Steep first hour.</div><div>Friendlier and cross-platform, but still a data tool: charts and codes first, explanation second. You need to already know what you're looking at.</div><div class="us-col">Built backwards from a first-timer: 60-second tour, an <strong>i</strong> explainer on every term, Brief / Standard / Expanded gauges, and interpretation in shop-plain English — no prior knowledge assumed.</div>
-        <div>Coverage limit</div><div>Ford family only. Useless on a Honda, Toyota, Chevy…</div><div>Generic OBD-II only — same standardized ceiling as us, honestly stated on their side too.</div><div class="us-col">Same generic OBD-II ceiling — and we say so plainly (see “What This Covers” below) instead of implying deep diagnostics we don't do.</div>
-      </div>
-
-      <div class="grid g-two" style="margin-top:12px">
-        <div class="health-box">
-          <h3 style="margin:0 0 6px;font-size:14px">The awareness gap is the opportunity</h3>
-          <ul>
-            <li>Most drivers have <b>never heard</b> that their car has a diagnostic port, that a ~$19 adapter exists, or that the codes are readable at home at all.</li>
-            <li>Their default is: light comes on → anxiety → pay a shop just to <em>read the code</em>. The competitor isn't really FORScan — it's that habit.</li>
-            <li>So this doesn't need to steal enthusiast users from $20/year tools. It needs to reach the far larger group who were never going to open those tools in the first place.</li>
-          </ul>
-        </div>
-        <div class="health-box">
-          <h3 style="margin:0 0 6px;font-size:14px">Where we actually win</h3>
-          <ul>
-            <li><b>Explanation, not data:</b> live plain-English interpretation + freeze-frame context, not just numbers.</li>
-            <li><b>The AI handoff:</b> one-tap report you paste into any AI chat or hand to any mechanic — with your details, health status, estimates, and a quote-request block already in it. Neither incumbent packages it that way for a beginner.</li>
-            <li><b>Safety as a feature:</b> read-only means a nervous first-timer can explore freely. “You can't break your car with this” is a selling point FORScan structurally can't make.</li>
-            <li><b>No setup maze:</b> wired USB, Chrome/Edge, no account, works offline. Fewer ways to get stuck before the first scan.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="verdict">
-        <p><strong>Decision: move forward.</strong> Don't compete with OBD Auto Doctor and FORScan on price or depth — compete on <strong>who it's for</strong>. They serve people who already speak OBD-II. This serves everyone else: first-timers who want a safe, plain-English answer and a report a mechanic will respect. At $20/year the incumbents have priced the <em>data</em> cheaply; the <em>understanding</em> is still unpriced — and mostly unserved.</p>
-      </div>
-    </div>
-  </div>
-
   <!-- Setup / Coverage / About -->
   <div class="grid g-top" id="section-help">
     <div class="card">
@@ -589,7 +562,7 @@ Read-only tool — it never writes, reprograms, or tunes the ECU.</div>
         <div class="step"><b>2 · Plug in</b><p>Adapter into the OBD-II port (under the dash, driver's side), other end into the laptop. Turn the key to <span class="kbd">ON</span> — engine on for live data.</p></div>
         <div class="step"><b>3 · Connect</b><p>Press <strong>Connect USB Adapter</strong> above, pick the adapter in Chrome's picker, and the dashboard starts polling automatically.</p></div>
       </div>
-      <p style="margin-top:10px">First real-car test target: a 2014 Honda Odyssey. Nothing here is labelled car-tested until that test actually happens.</p>
+      <p style="margin-top:10px"></p>
       <div class="shop-block">
         <h3>Buy the adapter</h3>
         <p>The two adapters this dashboard is built around. Wired USB either way — pick the reliable one, or the budget one for a first test.</p>
@@ -632,7 +605,7 @@ Read-only tool — it never writes, reprograms, or tunes the ECU.</div>
 
   <footer>
     For diagnosis only — a code names a system that reported a fault, not a part to replace. Confirm with tests before buying parts.<br>
-    Works with standard ELM327 USB adapters · OBD-II Mode 01 / 02 / 03 / 04 · Read-only diagnostics
+    Works with standard ELM327 USB adapters · OBD-II Mode 01 / 02 / 03 / 04 / 07 / 0A · Read-only diagnostics
   </footer>
 </div>
 
@@ -830,7 +803,9 @@ function waitPrompt(timeoutMs){
     setTimeout(function(){ if(!done){done=true; reject(new Error('Adapter timeout'));} }, timeoutMs||4000);
   });
 }
-async function sendCmd(cmd, timeoutMs){
+var cmdQ=Promise.resolve();
+function sendCmd(cmd, timeoutMs){ var r=cmdQ.then(function(){return sendRaw(cmd,timeoutMs);}); cmdQ=r.catch(function(){}); return r; }
+async function sendRaw(cmd, timeoutMs){
   if(!writer) throw new Error('Not connected');
   readBuf="";
   var enc=new TextEncoder();
@@ -840,11 +815,22 @@ async function sendCmd(cmd, timeoutMs){
   readBuf="";
   return out;
 }
+window.__parse=function(r,i){return dtcsFromResponse(r,i)};
+window.__state=function(){return state};
+function hexLines(resp){
+  return String(resp).split(/[\r\n]+/).map(function(l){return l.replace(/SEARCHING\.*|STOPPED|BUS INIT:?|OK/gi,'').replace(/\s+/g,'');}).filter(Boolean);
+}
+function pairs(h){ return (h.match(/[0-9A-Fa-f]{2}/g)||[]).map(function(t){return parseInt(t,16);}); }
 function hexBytes(resp){
-  // strip echo / labels, keep hex tokens
-  var clean=resp.replace(/SEARCHING\.\.\./gi,'').replace(/STOPPED/gi,'');
-  var toks=clean.split(/[\s\r\n]+/).filter(function(t){return /^[0-9A-Fa-f]{1,2}$/.test(t);});
-  return toks.map(function(t){return parseInt(t,16);});
+  var out=[]; hexLines(resp).forEach(function(l){ l=l.replace(/^[0-9A-F]:/i,''); if(/^([0-9A-F]{2})+$/i.test(l)) out=out.concat(pairs(l)); }); return out;
+}
+/* trouble-code replies: CAN adds a count byte and may span frames; older protocols send 3 pairs per line */
+function dtcsFromResponse(resp, sid){
+  var lines=hexLines(resp), codes=[], framed=lines.filter(function(l){return /^[0-9A-F]:/i.test(l);});
+  function take(b,can){ if(b[0]!==sid) return; var r=b.slice(1); if(can){ r=r.slice(1,1+r[0]*2); } codes=codes.concat(parseDTCBytes(r)); }
+  if(framed.length){ take(pairs(framed.map(function(l){return l.slice(2);}).join('')),true); }
+  else lines.forEach(function(l){ if(/^([0-9A-F]{2})+$/i.test(l)){ var b=pairs(l); take(b,(b.length-1)%2===1); } });
+  return codes.filter(function(c,i){return codes.indexOf(c)===i;});
 }
 function findModeBytes(resp, modeHex, pidHex){
   var b=hexBytes(resp);
@@ -891,16 +877,17 @@ function parseDTCBytes(bytes){
   return codes;
 }
 async function realReadDTCs(){
-  var resp=await sendCmd('03',5000);
-  var b=hexBytes(resp); var idx=b.indexOf(0x43); var payload= idx>=0? b.slice(idx+1):[];
-  return parseDTCBytes(payload);
+  var stored=dtcsFromResponse(await sendCmd('03',5000),0x43);
+  try{ state.pending=dtcsFromResponse(await sendCmd('07',5000),0x47); }catch(e){ state.pending=[]; }
+  try{ state.permanent=dtcsFromResponse(await sendCmd('0A',5000),0x4A); }catch(e){ state.permanent=[]; }
+  return stored;
 }
 async function realReadFreeze(){
   var out={};
-  try{ var r=await sendCmd('0202',4000); var d=findModeBytes(r,0x42,0x02); if(d&&d.length>=2){ var c=parseDTCBytes(d.slice(0,2)); out.triggerCode=c[0]||null; } }catch(e){}
+  try{ var r=await sendCmd('020200',4000); var d=findModeBytes(r,0x42,0x02); d=d&&d.slice(1); if(d&&d.length>=2){ var c=parseDTCBytes(d.slice(0,2)); out.triggerCode=c[0]||null; } }catch(e){}
   var map=[['020C','rpm',function(d){return ((d[0]*256)+d[1])/4;}],['020D','speedKmh',function(d){return d[0];}],['0205','coolantC',function(d){return d[0]-40;}],['0206','stft',function(d){return Math.round(((d[0]-128)*100/128)*10)/10;}],['0207','ltft',function(d){return Math.round(((d[0]-128)*100/128)*10)/10;}],['0204','load',function(d){return Math.round(d[0]*100/255);}],['0211','throttle',function(d){return Math.round(d[0]*100/255);}]];
   for(var i=0;i<map.length;i++){
-    try{ var rr=await sendCmd(map[i][0],4000); var pid=parseInt(map[i][0].slice(2),16); var dd=findModeBytes(rr,0x42,pid); if(dd&&dd.length>=1) out[map[i][1]]=map[i][2](dd); }catch(e){}
+    try{ var rr=await sendCmd(map[i][0]+'00',4000); var pid=parseInt(map[i][0].slice(2),16); var dd=findModeBytes(rr,0x42,pid); dd=dd&&dd.slice(1); if(dd&&dd.length>=1) out[map[i][1]]=map[i][2](dd); }catch(e){}
   }
   return out;
 }
@@ -954,7 +941,7 @@ function startDemo(){
   $('btnDemo').textContent='■ Stop Demo'; $('btnConnect').disabled=true;
   state.dtcs=[{code:'P0171'},{code:'P0302'}].map(function(x){return x.code;});
   state.freeze={triggerCode:'P0171',rpm:812,speedKmh:0,coolantC:91,load:24,throttle:15,stft:14.8,ltft:18.6};
-  renderDTCs(); renderFreeze();
+  state.pending=['P0420']; state.permanent=[]; renderDTCs(); renderFreeze();
   log('Demo mode started — simulated idle with a lean condition + cylinder 2 misfire for illustration.');
   demoTimer=setInterval(function(){
     demoT+=0.5;
@@ -1004,7 +991,7 @@ $('btnClear').addEventListener('click', function(){ $('clearConfirm').classList.
 $('btnClearNo').addEventListener('click', function(){ $('clearConfirm').classList.remove('show'); });
 $('btnClearYes').addEventListener('click', async function(){
   $('clearConfirm').classList.remove('show');
-  if(state.mode==='demo'){ state.dtcs=[]; state.freeze=null; renderDTCs(); renderFreeze(); log('Demo codes cleared (simulation only).'); return; }
+  if(state.mode==='demo'){ state.dtcs=[]; state.pending=[]; state.freeze=null; renderDTCs(); renderFreeze(); log('Demo codes cleared (simulation only).'); return; }
   if(state.mode!=='real'){ showBanner('errBanner','<strong>Not connected.</strong> Nothing to clear.'); return; }
   try{ var r=await sendCmd('04',5000); log('Mode 04 clear → '+r); state.dtcs=[]; state.freeze=null; renderDTCs(); renderFreeze(); showBanner('okBanner','<strong>Codes cleared.</strong> Drive the car — if a fault is still present, the code and light will return, and that return data is valuable.'); }
   catch(e){ showBanner('errBanner','<strong>Clear failed:</strong> '+e.message); }
@@ -1123,8 +1110,16 @@ function render(){
 function renderDTCs(){
   renderEstimates();
   var box=$('dtcList');
-  if(!state.dtcs.length){ box.innerHTML='<div class="empty">✅ <strong>No stored trouble codes.</strong><br>If the check-engine light is on but no generic codes show, the fault may live in a manufacturer-specific module this tool can\'t read.</div>'; return; }
+  if(!state.dtcs.length){ box.innerHTML='<div class="empty">✅ <strong>No stored trouble codes.</strong><br>If the check-engine light is on but no generic codes show, the fault may live in a manufacturer-specific module this tool can\'t read.</div>'; box.innerHTML+=extraCodes(); return; }
   box.innerHTML=state.dtcs.map(function(code){ var i=dtcInfo(code); return '<div class="dtc"><div class="dtc-code">'+code+'</div><div><h3>'+i.t+'</h3><p>'+i.d+'</p></div></div>'; }).join('');
+  box.innerHTML+=extraCodes();
+}
+function extraCodes(){
+  var h='';
+  [['pending','Pending','Seen once, light not on yet'],['permanent','Permanent','Stays until the car verifies the fix']].forEach(function(g){
+    var l=state[g[0]]||[]; if(l.length) h+='<h4 class="grp">'+g[1]+' <small>'+g[2]+'</small></h4>'+l.map(function(c){return '<div class="dtc"><div class="dtc-code">'+c+'</div><div><h3>'+dtcInfo(c).t+'</h3></div></div>';}).join('');
+  });
+  return h;
 }
 function ffRow(k,v){ return '<tr><td>'+k+'</td><td>'+v+'</td></tr>'; }
 function renderFreeze(){
@@ -1208,6 +1203,8 @@ function buildReport(){
   L.push('');
   L.push('--- TROUBLE CODES (Mode 03) ---');
   if(!state.dtcs.length) L.push('No stored codes reported.');
+  if((state.pending||[]).length) L.push('Pending codes: '+state.pending.join(', '));
+  if((state.permanent||[]).length) L.push('Permanent codes: '+state.permanent.join(', '));
   state.dtcs.forEach(function(c){ var i=dtcInfo(c); L.push(c+' — '+i.t); L.push('   '+i.d); });
   L.push('');
   L.push('--- ROUGH REPAIR ESTIMATES (industry-standard ranges, parts + labor) ---');
@@ -1408,7 +1405,7 @@ function showTourStep(){
   $('tourBack').disabled=tourIdx===0;
   $('tourNext').textContent=tourIdx===TOUR.length-1?'Finish ✓':'Next →';
   var el=document.getElementById(step.target);
-  if(el){ tourTarget=el; el.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ if(tourTarget===el) el.classList.add('tour-highlight'); },350); }
+  if(el){ if(window.showTabFor)showTabFor(el); tourTarget=el; el.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ if(tourTarget===el) el.classList.add('tour-highlight'); },350); }
 }
 function startTour(){ $('welcomeBar').style.display='none'; $('tourModal').classList.add('show'); tourIdx=0; showTourStep(); }
 function endTour(){ clearTourHighlight(); $('tourModal').classList.remove('show'); }
@@ -1438,5 +1435,50 @@ if('IntersectionObserver' in window){
 initShopLinks(); initDials(); render(); renderReport(); drawChart();
 })();
 </script>
+<nav class="tabbar2" aria-label="Sections"><button type="button" class="tabx" data-tab="scan"><b>🔍</b>Scan</button><button type="button" class="tabx" data-tab="live"><b>📈</b>Live</button><button type="button" class="tabx" data-tab="report"><b>📋</b>Report</button><button type="button" class="tabx" data-tab="help"><b>❓</b>Help</button></nav>
+<script>(function(){
+var w=document.querySelector('.wrap'),q=function(x){return document.querySelector(x)};
+function card(h){return [].filter.call(document.querySelectorAll('.card'),function(c){var t=c.querySelector('h2');return t&&t.textContent.indexOf(h)>-1})[0]}
+var P={};['scan','live','report','help'].forEach(function(k){var d=document.createElement('div');d.className='pane';d.id='pane-'+k;P[k]=d});
+var scan=[q('#section-connect'),q('#card-scan'),card('Plain-English'),card('Trouble Codes'),q('#section-estimates'),card('Freeze Frame')];
+var live=[];var lh=q('#section-live').previousElementSibling;if(lh&&lh.textContent.indexOf('Live Data')>-1)live.push(lh);for(var n=q('#section-live');n&&!n.classList.contains('g-main');n=n.nextElementSibling)live.push(n);live.push(card('Live Graph'));
+var rep=[card('AI Diagnostic Report'),q('#section-mechanic'),q('#section-report')];
+var help=[card('Shop Setup'),card('What This Covers'),card('About'),card('Session Log')];
+var foot=w.lastElementChild;
+[['scan',scan],['live',live],['report',rep],['help',help]].forEach(function(p){w.insertBefore(P[p[0]],foot);p[1].forEach(function(e){if(e)P[p[0]].appendChild(e)})});
+[].forEach.call(w.querySelectorAll(':scope>.grid,:scope>#section-help'),function(g){if(!g.textContent.trim())g.remove()});
+function show(k){Object.keys(P).forEach(function(n){P[n].classList.toggle('on',n===k)});[].forEach.call(document.querySelectorAll('.tabx'),function(b){b.classList.toggle('on',b.dataset.tab===k)})}
+window.showTabFor=function(el){var p=el.closest&&el.closest('.pane');if(p)show(p.id.slice(5))};
+[].forEach.call(document.querySelectorAll('.tabx'),function(b){b.onclick=function(){show(b.dataset.tab);scrollTo(0,0)}});
+show('scan')})();</script>
+<script>(function(){
+function mk(pane,h){var d=document.createElement('div');d.className='card';d.innerHTML=h;document.getElementById(pane).appendChild(d);return d}
+var sc=mk('pane-scan','<h2>VIN &amp; open recalls <span class="tag">NHTSA live data</span></h2><p>Enter the 17-character VIN to get the exact vehicle and its recall campaigns from the U.S. government database. Needs internet.</p><div class="row2"><input id="vin" maxlength="17" placeholder="VIN" aria-label="VIN"><button class="btn primary" id="vinGo">Look up</button></div><div id="vinOut" aria-live="polite"></div>');
+var out=sc.querySelector('#vinOut');
+function esc(t){return String(t||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+sc.querySelector('#vinGo').onclick=async function(){
+ var v=sc.querySelector('#vin').value.trim().toUpperCase();
+ if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(v)){out.textContent='That is not a valid 17-character VIN.';return}
+ out.textContent='Checking NHTSA…';
+ try{var r=(await(await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+v+'?format=json')).json()).Results[0];
+  if(!r.Make||!r.Model||!r.ModelYear){out.textContent='NHTSA could not decode that VIN.';return}
+  var j=await(await fetch('https://api.nhtsa.gov/recalls/recallsByVehicle?make='+encodeURIComponent(r.Make)+'&model='+encodeURIComponent(r.Model)+'&modelYear='+r.ModelYear)).json();
+  var l=j.results||[];
+  out.innerHTML='<h4 class="grp">'+esc(r.ModelYear+' '+r.Make+' '+r.Model+' '+(r.Trim||''))+'</h4><p>'+l.length+' recall campaign(s) for this year and model. Confirm with a dealer whether yours was already repaired.</p>'+l.map(function(x){return '<div class="rc"><strong>'+esc(x.Component)+'</strong><br>'+esc(x.Summary)+'</div>'}).join('');
+ }catch(e){out.textContent='Lookup failed. Check the internet connection and try again.'}
+};
+var st=mk('pane-live','<h2>0–60 speed test</h2><p>Times a run from a standstill using the car\'s own speed reading. Approximate. Closed course only, never on public roads.</p><div class="num" id="stT">0.0<small style="font-size:18px"> s</small></div><p id="stM">Stopped? Arm it, then go.</p><div class="row2"><button class="btn primary" id="stArm">Arm</button><button class="btn" id="stSim">Simulate a run</button></div>');
+var T=st.querySelector('#stT'),M=st.querySelector('#stM'),iv=null;
+function show(x){T.firstChild.nodeValue=x.toFixed(1)}
+function stop(m){clearInterval(iv);iv=null;M.textContent=m}
+st.querySelector('#stSim').onclick=function(){clearInterval(iv);var t0=performance.now();M.textContent='Simulated run, not your car.';iv=setInterval(function(){var t=(performance.now()-t0)/1000,v=Math.min(60,60*Math.pow(t/8.4,.8));show(Math.min(t,8.4));if(t>=8.4)stop('Simulated 0–60: 8.4 s. Not your car.')},100)};
+st.querySelector('#stArm').onclick=function(){
+ var state=window.__state();if(state.mode!=='real'){M.textContent='Connect a car first, or use Simulate.';return}
+ clearInterval(iv);var t0=null,still=performance.now();show(0);M.textContent='Armed. Waiting for movement…';
+ iv=setInterval(function(){var k=state.data.speedKmh,n=performance.now();if(state.mode!=='real')return stop('Disconnected.');if(k==null)return;
+  if(t0===null){if(k===0)still=n;else t0=still;return}
+  show((n-t0)/1000);if(k*0.621371>=60)stop('0–60 mph in about '+((n-t0)/1000).toFixed(1)+' s (±1–2 s on slow adapters).');else if(n-t0>40000)stop('Timed out.')},100)};
+document.documentElement.setAttribute('data-theme','dark');
+})();</script>
 </body>
 </html>

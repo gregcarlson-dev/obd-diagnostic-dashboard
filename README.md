@@ -2,7 +2,7 @@
 
 A browser-based car diagnostic tool. Plug a USB ELM327 adapter into your computer, open the page in Chrome or Edge, and the dashboard talks to your car over the **Web Serial API** — no app to install, and it works offline once loaded.
 
-**Live demo:** https://muse.ai/s/obd-ii-ai-diagnostic-dashboard-do7trxuxvm2f5/ajnaKmgrRS5uQ24IIdUwBQuKzrO-Ra-guBn02zX86CI
+<p><img src="screenshots/v8-scan.png" width="250" alt="Scan tab"> <img src="screenshots/v8-live.png" width="250" alt="Live gauges"> <img src="screenshots/v8-report.png" width="250" alt="Report tab"></p>
 
 ## What it does
 
@@ -12,11 +12,14 @@ A browser-based car diagnostic tool. Plug a USB ELM327 adapter into your compute
 - **Parts links and a quote request** — each estimate links to parts searches and reviews, and the report includes a Quote Request block to send to local shops
 - **Mechanic-ready report** — your details, vehicle information, and health status written into a clean report you can copy or download
 - **Simulation mode** — a clearly labelled demo mode so you can explore the whole tool with no car attached
+- **Pending and permanent codes** (modes 07 and 0A)
+- **VIN decode and recall lookup** using NHTSA public data
+- **0-60 speed test** with a simulate button
 - **Read-only by design** — diagnostics only. No ECU writing, no reflashing, no emissions tampering, ever. Clearing codes (Mode 04) sits behind an explicit confirmation
 
 ## Status — read this first
 
-**Simulation-verified; first real-car test pending.** The dashboard has been verified in simulation mode. Its first test on a real vehicle — a 2014 Honda Odyssey, using a USB ELM327 "v1.5" clone adapter — is still pending, so live-hardware behavior is not yet proven. Coverage is standardized OBD-II (engine/emissions); manufacturer-specific data is a roadmap item, not a current claim.
+**Version 8.** Protocol handling is tested against a simulated ELM327 adapter. A first test on a real vehicle is still pending. Coverage is standardized OBD-II (engine and emissions); manufacturer-specific modules are a roadmap item.
 
 ## Files
 
@@ -25,6 +28,6 @@ A browser-based car diagnostic tool. Plug a USB ELM327 adapter into your compute
 
 ## Version history
 
-Seven builds from December 26–28, 2026, each with patch notes in [CHANGELOG.md](CHANGELOG.md): first build → consumer-friendly UI pass → professional gauges → view presets → mechanic details + repair estimates → parts links + quote requests → competitive-positioning review.
+Eight versions, each with patch notes in [CHANGELOG.md](CHANGELOG.md). Version 8 fixes live-data and trouble-code parsing, adds recalls and a speed test, and redesigns the interface.
 
 *Designed and directed by Greg Carlson; built with AI agents.*

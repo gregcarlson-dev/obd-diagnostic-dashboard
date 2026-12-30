@@ -2,6 +2,30 @@
 
 All seven builds were made in December 2026 and published to GitHub on December 29, 2026. Each entry states its original build date; nothing here is backdated. Patch notes are written from the actual build records for each version.
 
+## Version 8 — December 29, 2026
+
+### Fixed (found with a simulated ELM327 adapter)
+- Live data did not parse with the adapter setting the app uses (spaces off). It does now.
+- Trouble codes from CAN-bus cars are read correctly, including replies split over several frames.
+- Freeze-frame values skip the frame-number byte.
+- Commands are queued, so a scan no longer collides with live polling.
+
+### New
+- Pending (mode 07) and permanent (mode 0A) trouble codes
+- VIN decode and recall campaigns from NHTSA (live government data; needs internet)
+- 0-60 speed test with a simulate button
+- Four tabs (Scan, Live, Report, Help) and a new dark interface
+- Removed the internal competitor comparison from the customer screens
+
+### How it was tested
+Headless Chromium at phone and desktop sizes, plus a fake adapter replaying OBD-II replies.
+Not yet tested on a real car. The VIN and recall lookup has not been run against the live service.
+
+### Limits
+Generic engine and emissions codes only. ABS, airbag and transmission-module codes need brand-specific tools.
+
+Designed and directed by Greg Carlson; built with AI agents.
+
 ## Version 7 — December 28, 2026
 *Original build: December 28, 2026 · Published to GitHub: December 29, 2026*
 
