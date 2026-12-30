@@ -20,7 +20,7 @@ A browser-based car diagnostic tool. Plug a USB ELM327 adapter into your compute
 
 ## Status — read this first
 
-**Version 8.2.** Protocol handling is tested against a simulated ELM327 adapter. A first test on a real vehicle is still pending. Coverage is standardized OBD-II (engine and emissions); manufacturer-specific modules are a roadmap item.
+**Version 8.3.** Protocol handling is tested against a simulated ELM327 adapter. A first test on a real vehicle is still pending. Coverage is standardized OBD-II (engine and emissions); manufacturer-specific modules are a roadmap item.
 
 ## Files
 

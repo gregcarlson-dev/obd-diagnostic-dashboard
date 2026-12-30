@@ -286,7 +286,16 @@ body{padding-bottom:90px}.app-nav{position:static}.nav-actions{width:100%;justif
 .pane{display:none}.pane.on{display:flex;flex-direction:column;gap:12px;margin-top:12px}.pane>*{margin:0!important}
 .intro-line{margin-bottom:8px}
 
-:root,[data-theme="dark"]{--bg:#0a0c10;--bg2:#0a0c10;--panel:#12151c;--panel2:#181c25;--line:#232936;--line2:#333b4d;--cyan:#4cc2ff;--cyan-d:#1f7fc4;--radius:18px;--gauge-face:#0e1117;--gauge-track:#222938;--chart-bg:#0e1117;--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px rgba(0,0,0,.35);--nav-bg:rgba(12,14,19,.94);--toolbar-bg:#12151c}
+html:not([data-theme="light"]){--bg:#0a0c10;--bg2:#0a0c10;--panel:#12151c;--panel2:#181c25;--line:#232936;--line2:#333b4d;--cyan:#4cc2ff;--cyan-d:#1f7fc4;--radius:18px;--gauge-face:#0e1117;--gauge-track:#222938;--chart-bg:#0e1117;--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px rgba(0,0,0,.35);--nav-bg:rgba(12,14,19,.94);--toolbar-bg:#12151c}
+[data-theme="light"]{--bg:#f2f4f8;--bg2:#eceff4;--panel:#ffffff;--panel2:#f5f7fa;--line:#dde2ea;--line2:#c3cbd7;--text:#0f172a;--muted:#475569;--faint:#5b6b80;--cyan:#0a78b8;--cyan-d:#075e91;--green:#047857;--yellow:#b45309;--red:#c81e1e;--orange:#c2410c;--btn-bg:#ffffff;--btn-hover:#eef2f7;--input-bg:#ffffff;--field-bg:#ffffff;--gauge-face:#f7f9fc;--gauge-track:#e2e7ee;--chart-bg:#ffffff;--shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.08);--nav-bg:rgba(255,255,255,.95);--toolbar-bg:#ffffff;--log-bg:#0f172a;--log-text:#a7f3d0}
+[data-theme="light"] .btn.primary{background:var(--cyan);color:#fff}
+[data-theme="light"] .tabx.on{background:rgba(10,120,184,.10)}
+[data-theme="light"] .banner.sim{color:#7c4a03;background:#fff7e0;border-color:#e8b448}
+[data-theme="light"] .btn.danger{color:#b91c1c;border-color:#f0b4b4}
+[data-theme="light"] .tag{color:#475569}
+.tag.demo{background:rgba(251,191,36,.12);color:#fbbf24;border-color:rgba(251,191,36,.4)}
+[data-theme="light"] .tag.sim,[data-theme="light"] .tag.demo{color:#7c4a03;background:#fff7e0;border-color:#e8b448}
+
 body{background:var(--bg)!important;font-family:Inter,system-ui,sans-serif}
 .wrap{max-width:880px}
 .card,.toolbar{border-radius:18px}.card h2{font-size:16px;letter-spacing:-.01em}
@@ -1029,7 +1038,7 @@ $('btnDemo').addEventListener('click', function(){ if(state.mode==='demo'){ stop
 function setConn(cls,status,sub){ var d=$('connDot'); d.className='dot '+cls; $('connStatus').textContent=status; $('connSub').textContent=sub;
   var ct=$('chartTag');
   if(state.mode==='real'){ ct.className='tag live'; ct.textContent='● Live'; }
-  else if(state.mode==='demo'){ ct.className='tag'; ct.style.background='rgba(251,191,36,.12)'; ct.style.color='#fbbf24'; ct.textContent='◐ Simulation data'; }
+  else if(state.mode==='demo'){ ct.className='tag demo'; ct.style.background=''; ct.style.color=''; ct.textContent='◐ Simulation data'; }
   else { ct.className='tag'; ct.style.background=''; ct.style.color=''; ct.textContent='○ Not connected'; }
 }
 
@@ -1409,16 +1418,17 @@ function setView(v){
 }
 document.querySelectorAll('.seg-btn').forEach(function(b){ b.addEventListener('click',function(){ setView(b.getAttribute('data-view')); }); });
 
-/* ---------- Light / Dark theme (follows system until toggled, in-memory only) ---------- */
+/* ---------- Light / Dark theme (dark by default; choice remembered in this browser) ---------- */
 function applyTheme(theme){
   document.documentElement.setAttribute('data-theme',theme);
+  try{ localStorage.setItem('obd-theme',theme); }catch(e){}
   var btn=$('btnTheme');
   if(btn){ var isDark=theme==='dark'; btn.textContent=isDark?'☀ Light mode':'🌙 Dark mode'; btn.setAttribute('aria-pressed', isDark?'false':'true'); btn.title=isDark?'Switch to light mode':'Switch to dark mode'; }
   drawChart();
 }
 (function initTheme(){
-  var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-  applyTheme(prefersLight?'light':'dark');
+  var saved=null; try{ saved=localStorage.getItem('obd-theme'); }catch(e){}
+  applyTheme(saved==='light'?'light':'dark');
   $('btnTheme').addEventListener('click',function(){
     var cur=document.documentElement.getAttribute('data-theme')||'dark';
     applyTheme(cur==='dark'?'light':'dark');
@@ -1549,7 +1559,7 @@ st.querySelector('#stArm').onclick=function(){
  iv=setInterval(function(){var k=state.data.speedKmh,n=performance.now();if(state.mode!=='real')return stop('Disconnected.');if(k==null)return;
   if(t0===null){if(k===0)still=n;else t0=still;return}
   show((n-t0)/1000);if(k*0.621371>=60)stop('0–60 mph in about '+((n-t0)/1000).toFixed(1)+' s (±1–2 s on slow adapters).');else if(n-t0>40000)stop('Timed out.')},100)};
-document.documentElement.setAttribute('data-theme','dark');
+(function(){ var t='dark'; try{ if(localStorage.getItem('obd-theme')==='light') t='light'; }catch(e){} document.documentElement.setAttribute('data-theme',t); })();
 })();</script>
 </body>
 </html>

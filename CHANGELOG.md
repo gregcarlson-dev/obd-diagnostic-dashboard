@@ -2,6 +2,12 @@
 
 All seven builds were made in December 2026 and published to GitHub on December 29, 2026. Each entry states its original build date; nothing here is backdated. Patch notes are written from the actual build records for each version.
 
+## Version 8.3
+*December 29, 2026*
+
+- **Real light mode.** The toggle used to leave dark panels with dark text, so some labels couldn't be read. Light mode now has its own full palette, including the warning banner, Clear Codes button, tags and gauges. Every visible label passed a contrast check on all four tabs.
+- **Remembers your choice.** Dark is the default, and switching to light sticks the next time you open it in that browser.
+
 ## Version 8.2
 *December 29, 2026*
 
