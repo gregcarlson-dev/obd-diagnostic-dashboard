@@ -1,5 +1,5 @@
 /* Ask a Mechanic: works offline from the built-in code library; online it adds a free AI mechanic
-   (Cloudflare AI via thetexasmap.com, 10 questions a day) that sees your car, codes and live readings. */
+   (Cloudflare AI via thetexasmap.com, 25 questions a day) that sees your car, codes and live readings. */
 (function(){
   var API = 'https://thetexasmap.com/api/ask';
   var css = document.createElement('style');
@@ -33,7 +33,7 @@
     var on = navigator.onLine;
     mode.textContent = on ? 'Online \u00b7 AI' : 'Offline \u00b7 built-in';
     mode.classList.toggle('on', on);
-    foot.textContent = on ? 'Free AI mechanic \u00b7 10 questions a day \u00b7 not a substitute for an inspection.' : 'Offline: answers come from the built-in code library on this device.';
+    foot.textContent = on ? 'Free AI mechanic \u00b7 25 questions a day \u00b7 not a substitute for an inspection.' : 'Offline: answers come from the built-in code library on this device.';
   }
   setMode(); window.addEventListener('online', setMode); window.addEventListener('offline', setMode);
   fab.addEventListener('click', function(){ pan.classList.add('open'); fab.style.display = 'none'; setTimeout(function(){ input.focus(); }, 50); });
